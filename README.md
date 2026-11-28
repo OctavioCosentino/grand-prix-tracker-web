@@ -42,7 +42,7 @@ pnpm install
 Crear el archivo `.env.local` en la raíz del proyecto basándose en las variables requeridas:
 
 ```env
-# API REST Backend (FastAPI / Render)
+# API REST Backend (Spring Boot / Render)
 NEXT_PUBLIC_API_URL=https://grand-prix-tracker-api.onrender.com
 
 # Supabase Auth
@@ -58,7 +58,9 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 | `pnpm build` | Compila y optimiza la aplicación para producción (Server-Side Rendering y Static Generation). |
 | `pnpm start` | Inicia el servidor en modo producción una vez generado el build. |
 | `pnpm lint` | Ejecuta ESLint 9 para análisis estático y adherencia a guías de estilo. |
-| `pnpm tsc --noEmit` | Valida el tipado estricto de TypeScript en todo el proyecto. |
+| `pnpm typecheck` | Valida el tipado estricto de TypeScript en todo el proyecto (`tsc --noEmit`). |
+| `pnpm test:e2e` | Ejecuta la suite completa de tests E2E, responsive y accesibilidad con Playwright. |
+| `pnpm test:e2e:a11y` | Ejecuta únicamente la auditoría responsive (`360px`, `768px`, `1280px`) y de accesibilidad (`axe-core`). |
 
 ---
 
@@ -266,4 +268,4 @@ La experiencia visual está construida sobre una paleta cromática inspirada en 
 ### Microinteracciones y Rendimiento de Animación
 
 - **Aceleración por GPU:** Las animaciones visuales (como las líneas de velocidad `gpt-streak`, las marquesinas `gpt-marquee` y los halos de los neumáticos) operan sobre propiedades de transformación y opacidad (`transform`, `opacity`), evitando recalcular el diseño (*reflow*) y garantizando una tasa de refresco constante de 60/120 FPS.
-- **Tipografías Optimizadas:** Integración de fuentes Google Fonts mediante `next/font` con estrategia `display: swap` y variables CSS (`--font-display`, `--font-body`, `--font-mono`), eliminando el parpadeo de texto sin estilo (*FOUT*),
+- **Tipografías Optimizadas:** Integración de fuentes Google Fonts mediante `next/font` con estrategia `display: swap` y variables CSS (`--font-display`, `--font-body`, `--font-mono`), eliminando el parpadeo de texto sin estilo (*FOUT*).
