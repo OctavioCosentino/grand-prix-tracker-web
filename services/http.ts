@@ -113,7 +113,9 @@ export async function apiFetch<T>(
     },
   });
 
-  let json: ApiResponse<T | null> | null = null;
+  let json:
+    | (ApiResponse<T | null> & { detail?: string; title?: string })
+    | null = null;
   try {
     json = await res.json();
   } catch {
@@ -121,10 +123,12 @@ export async function apiFetch<T>(
   }
 
   if (!res.ok || !json?.success || json.data === null) {
-    throw new ApiError(
-      res.status,
-      json?.message || `Error al conectar con la API (${res.status})`,
-    );
+    const errorMessage =
+      json?.detail ||
+      json?.message ||
+      json?.title ||
+      `Error al conectar con la API (${res.status})`;
+    throw new ApiError(res.status, errorMessage);
   }
 
   return json.data;
