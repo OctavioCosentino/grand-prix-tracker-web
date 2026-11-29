@@ -30,7 +30,7 @@ export default function FaqPage() {
             <h2 className="font-display text-2xl font-900 tracking-tight">
               Manual rápido de pista
             </h2>
-            <div className="mx-auto mt-4 h-px w-12 bg-[#E10600]" />
+            <div className="mx-auto mt-4 h-px w-full bg-[#E10600]" />
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
