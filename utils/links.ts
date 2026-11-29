@@ -9,6 +9,7 @@ const productoLinks = [
 const proyectoLinks = [
   { label: "Arquitectura", href: "/#bajo-el-capo" },
   { label: "Sobre nosotros", href: "/about-us" },
+  { label: "Preguntas frecuentes", href: "/faq" },
 ];
 
 const contactoLinks = [
